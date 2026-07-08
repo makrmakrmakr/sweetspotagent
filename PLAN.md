@@ -48,20 +48,33 @@ Accounts to cover:
 
 Verified 2026-07-08: no billing mail from accounts 2–4 reaches the AIDE
 mailbox (only calendar invites), so they are fully dark to the agent today.
-Only the account owner can grant access. Two routes:
+Only the account owner can grant access.
 
-- **Route A — billing-forward filters (recommended, one-time ~5 min per
-  account):** in each of the three unconnected accounts, create a Gmail
-  filter that auto-forwards billing mail to kate@aideinstitute.com. The agent
-  labels forwarded mail `Billing/<account>` and folds it into the one ledger,
-  reported per-account. Filter recipe (Settings → Filters → Create):
-  `subject:(receipt OR invoice OR renewal OR "payment confirmation") OR from:(stripe.com OR paypal.com OR apple.com OR play.google.com) OR "has been charged" OR "your trial ends" OR "will renew"`
-  → Forward to kate@aideinstitute.com (requires one-time forwarding-address
-  verification in Settings → Forwarding).
-- **Route B — connect each account:** re-authenticate the session's Gmail
-  connector per account, or add each as a connector if the plan allows
-  multiple. Full-inbox visibility (engagement signals for zombie detection),
-  but connector slots are usually one Google account at a time.
+Constraints (both verified/stated 2026-07-08):
+- The Claude Gmail connector supports ONE Google account at a time
+  (disconnect/reconnect to switch; multi-account is an open feature request).
+- Personal mail must NOT land in the AIDE mailbox.
+
+**Chosen design — neutral collector mailbox:**
+
+1. Create a dedicated free Gmail used for nothing else (e.g.
+   katereed.billing@gmail.com). It holds only forwarded receipts — no
+   personal or work correspondence.
+2. In EACH of the four accounts (AIDE + 3 personal), one-time setup:
+   Settings → Forwarding → add the collector address (verify via the link
+   Google sends), then Settings → Filters → new filter with
+   `subject:(receipt OR invoice OR renewal OR "payment confirmation") OR from:(stripe.com OR paypal.com OR apple.com OR play.google.com) OR "has been charged" OR "your trial ends" OR "will renew"`
+   → action "Forward it to <collector>". Only billing-matching mail is
+   forwarded; inboxes otherwise stay private and separate.
+3. Point the Claude Gmail connector at the collector account
+   (Settings → Connectors → disconnect AIDE Gmail → connect collector).
+4. The monthly agent scans the collector. Forwarded messages keep the
+   original To: address, so the ledger attributes every subscription to its
+   source account and the report breaks out AIDE vs each personal account.
+
+Trade-off: the agent loses direct AIDE inbox access (engagement signals for
+zombie detection weaken), but billing coverage becomes complete across all
+four accounts with full privacy separation.
 
 **Remaining gaps regardless of route:**
 
