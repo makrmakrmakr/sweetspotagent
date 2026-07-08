@@ -38,16 +38,39 @@ review, keep).
    email, and optionally a pre-written **draft** cancellation email. The agent
    never cancels or sends anything itself — human approves every action.
 
-**v2 — closing the coverage gaps:**
+**v2 — multi-account coverage (required scope)**
 
-- **Personal Gmail:** connect it as a second Gmail connector (or set up
-  auto-forwarding of receipts to a label the agent reads).
+Accounts to cover:
+1. kate@aideinstitute.com (connected — covered today)
+2. katerussellreed@gmail.com (not connected)
+3. kate.c.russell@gmail.com (not connected)
+4. kate@makrventuresllc.com (not connected)
+
+Verified 2026-07-08: no billing mail from accounts 2–4 reaches the AIDE
+mailbox (only calendar invites), so they are fully dark to the agent today.
+Only the account owner can grant access. Two routes:
+
+- **Route A — billing-forward filters (recommended, one-time ~5 min per
+  account):** in each of the three unconnected accounts, create a Gmail
+  filter that auto-forwards billing mail to kate@aideinstitute.com. The agent
+  labels forwarded mail `Billing/<account>` and folds it into the one ledger,
+  reported per-account. Filter recipe (Settings → Filters → Create):
+  `subject:(receipt OR invoice OR renewal OR "payment confirmation") OR from:(stripe.com OR paypal.com OR apple.com OR play.google.com) OR "has been charged" OR "your trial ends" OR "will renew"`
+  → Forward to kate@aideinstitute.com (requires one-time forwarding-address
+  verification in Settings → Forwarding).
+- **Route B — connect each account:** re-authenticate the session's Gmail
+  connector per account, or add each as a connector if the plan allows
+  multiple. Full-inbox visibility (engagement signals for zombie detection),
+  but connector slots are usually one Google account at a time.
+
+**Remaining gaps regardless of route:**
+
 - **Phone/app-store subscriptions:** Apple/Google don't always email receipts.
   The reliable source of record is the **card statement**: drop a monthly
   CSV/PDF export into a Drive folder; the agent reconciles statement lines
   against the email-derived ledger and flags charges with no email trail —
   those are the sneakiest leaks.
-- **History:** Supabase table for the ledger if the Drive-file approach gets
+- **History:** Supabase table for the ledger if the repo-JSON approach gets
   unwieldy.
 
 ## Proof of signal (90-day probe of kate@aideinstitute.com, 2026-07-07)

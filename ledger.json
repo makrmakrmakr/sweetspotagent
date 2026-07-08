@@ -50,8 +50,14 @@
     {"merchant": "Warmy.io", "ended": "~2026-03"},
     {"merchant": "Clay", "notes": "free credits, no paid conversion seen"}
   ],
+  "accounts_covered": ["kate@aideinstitute.com"],
+  "accounts_pending": [
+    "katerussellreed@gmail.com",
+    "kate.c.russell@gmail.com",
+    "kate@makrventuresllc.com"
+  ],
   "coverage_gaps": [
-    "Personal Gmail not connected",
+    "3 of 4 accounts not connected — verified no billing mail from them reaches the AIDE mailbox (2026-07-08)",
     "App-store/phone subscriptions not visible",
     "No card-statement reconciliation yet"
   ]
