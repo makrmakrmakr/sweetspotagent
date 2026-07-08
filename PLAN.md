@@ -66,15 +66,25 @@ Constraints (both verified/stated 2026-07-08):
    `subject:(receipt OR invoice OR renewal OR "payment confirmation") OR from:(stripe.com OR paypal.com OR apple.com OR play.google.com) OR "has been charged" OR "your trial ends" OR "will renew"`
    → action "Forward it to <collector>". Only billing-matching mail is
    forwarded; inboxes otherwise stay private and separate.
-3. Point the Claude Gmail connector at the collector account
-   (Settings → Connectors → disconnect AIDE Gmail → connect collector).
-4. The monthly agent scans the collector. Forwarded messages keep the
+3. The Claude Gmail connector STAYS on AIDE (switching it back and forth
+   would break whichever side isn't connected). The agent reads the
+   collector directly over IMAP instead, using a Google app password scoped
+   to the collector account only (real accounts never get an app password):
+   - In the collector account: enable 2-Step Verification, then
+     myaccount.google.com → Security → 2-Step Verification → App passwords
+     → create one for "Mail".
+   - Store it in the Claude Code environment settings as secrets:
+     BILLING_GMAIL_USER and BILLING_GMAIL_APP_PASSWORD.
+   - `scripts/scan_collector.py` does the read-only IMAP scan and emits
+     JSON (date, sender, subject, source account, amounts).
+4. The monthly agent runs the script for the collector plus the Gmail
+   connector for AIDE engagement signals. Forwarded messages keep the
    original To: address, so the ledger attributes every subscription to its
    source account and the report breaks out AIDE vs each personal account.
 
-Trade-off: the agent loses direct AIDE inbox access (engagement signals for
-zombie detection weaken), but billing coverage becomes complete across all
-four accounts with full privacy separation.
+This keeps full AIDE inbox access (engagement signals for zombie detection)
+AND complete billing coverage across all four accounts, with no connector
+switching and full privacy separation.
 
 **Remaining gaps regardless of route:**
 
