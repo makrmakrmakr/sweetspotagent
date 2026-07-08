@@ -1,0 +1,58 @@
+{
+  "account": "kate@aideinstitute.com",
+  "updated": "2026-07-07",
+  "monthly_total_usd": 181.25,
+  "subscriptions": [
+    {
+      "merchant": "HubSpot",
+      "hub_id": "245548394",
+      "status": "active",
+      "cadence": "monthly",
+      "payment": "Mastercard •2388",
+      "bill_day": "~3rd",
+      "charges": [
+        {"date": "2026-05-08", "amount": 47.81},
+        {"date": "2026-06-03", "amount": 146.36},
+        {"date": "2026-07-03", "amount": 154.07}
+      ],
+      "flags": ["price_creep_3x_since_may"],
+      "notes": "Zachary Winn requested a Sales Hub Professional trial on 2026-05-10 — likely cause of the jump. Review seats/plan in HubSpot billing."
+    },
+    {
+      "merchant": "Lovable (Pro)",
+      "status": "active",
+      "cadence": "monthly",
+      "payment": "Visa",
+      "bill_day": "16th",
+      "charges": [
+        {"date": "2026-04-16", "amount": 27.18},
+        {"date": "2026-05-16", "amount": 27.18},
+        {"date": "2026-06-16", "amount": 27.18}
+      ],
+      "flags": ["confirm_still_in_use"],
+      "notes": "$25 + $2.18 tax. Next charge ~Jul 16. Cancel in lovable.dev settings if no longer building."
+    },
+    {
+      "merchant": "Loom Business + AI (Atlassian)",
+      "status": "trial",
+      "trial_ends": "2026-07-13",
+      "cadence": "monthly-if-converted",
+      "payment": "none on file",
+      "flags": ["trial_ending"],
+      "notes": "Lapses Jul 13 unless payment added at admin.atlassian.com/billing. Site: aideinstitute.atlassian.net, entitlement E-44T-RJA-ZDX-6CJ."
+    }
+  ],
+  "trials_ended_no_charge": [
+    {"merchant": "DocSend Advanced Data Rooms", "ended": "2026-06-04"},
+    {"merchant": "Snov.io", "ended": "2026-04-18"},
+    {"merchant": "Apollo", "ended": "2026-03-23"},
+    {"merchant": "Keap", "ended": "~2026-04"},
+    {"merchant": "Warmy.io", "ended": "~2026-03"},
+    {"merchant": "Clay", "notes": "free credits, no paid conversion seen"}
+  ],
+  "coverage_gaps": [
+    "Personal Gmail not connected",
+    "App-store/phone subscriptions not visible",
+    "No card-statement reconciliation yet"
+  ]
+}
